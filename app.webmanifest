@@ -1,0 +1,85 @@
+{
+ "id": "./",
+ "name": "Lịch của Vỹ",
+ "short_name": "Lịch của Vỹ",
+ "description": "Lịch giảng dạy, lịch cá nhân và chấm công",
+ "lang": "vi",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F3F6FB",
+ "theme_color": "#0054D3",
+ "icons": [
+  {
+   "src": "i/192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "i/512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "i/m192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "i/m512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Thêm sự kiện",
+   "url": "./?a=add",
+   "icons": [
+    {
+     "src": "i/192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Lịch Google",
+   "url": "./?s=cal",
+   "icons": [
+    {
+     "src": "i/192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Chấm công BV YHCT",
+   "url": "./?s=yhct",
+   "icons": [
+    {
+     "src": "i/192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Chấm công BV HIUH",
+   "url": "./?s=hiuh",
+   "icons": [
+    {
+     "src": "i/192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}
