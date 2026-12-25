@@ -16,7 +16,7 @@
 <title>Lịch của Vỹ</title>
 <script>
 /* Chạy trước mọi thứ: đọc địa chỉ máy chủ riêng của chủ app, đã lưu trên máy này */
-window.__V='';window.__K='';window.__B=null;window.__APP='64c048936c';
+window.__V='';window.__K='';window.__B=null;window.__APP='1f074f863f';
 (function(){
   var get=function(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}},put=function(k,v){try{localStorage.setItem(k,v);}catch(e){}};
   var ID=/([A-Za-z0-9_-]{60,})/,m=ID.exec(decodeURIComponent(location.hash));
@@ -33,7 +33,7 @@ window.__V='';window.__K='';window.__B=null;window.__APP='64c048936c';
       .then(function(r){return r.text();}).then(function(t){var o;try{o=JSON.parse(t);}catch(e){throw new Error('Máy chủ Google chưa trả lời, thử lại sau ít phút');}if('e' in o)throw new Error(o.e);return o.v;},
       function(){throw new Error(navigator.onLine===false?'Đang không có mạng':'Không kết nối được, kiểm tra mạng rồi thử lại');});
   };
-  window.__srv=function(fn,a,ok,ko){window.__call(window.__BASE,fn,a).then(function(v){if(ok)ok(v);},function(e){if(ko)ko(e);});};
+  window.__srv=function(fn,a,ok,ko){if(!window.__BASE)return;window.__call(window.__BASE,fn,a).then(function(v){if(ok)ok(v);},function(e){if(ko)ko(e);});};
   window.__setApi=function(x,k){put('api',x);if(k)put('attpin',k);};window.__url=url;
 })();
 </script>
@@ -4573,7 +4573,7 @@ if(swr&&location.protocol!=='file:'){
   let boot=true;setTimeout(()=>boot=false,2500);let once=false;
   swr.addEventListener('controllerchange',()=>{if(GOT&&!once){once=true;location.reload();}});
   const ready=w=>{GOT=!!swr.controller;if(!GOT)return;if(boot&&!LAY.length)w.postMessage('skip');else updBar(()=>w.postMessage('skip'));};
-  swr.register('sw.js').then(r=>{REG=r;if(r.waiting)ready(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')ready(w);});});});
+  swr.register('sw.js').then(r=>{REG=r;if(r.waiting)ready(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')ready(w);});});},()=>{});
   let last=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&REG&&Date.now()-last>18e5){last=Date.now();REG.update().catch(()=>{});}});
 }
 /* Nút quay lại của điện thoại: đóng hộp đang mở, rồi về Lịch giảng viên, rồi mới thoát */
