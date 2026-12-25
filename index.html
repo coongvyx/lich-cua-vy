@@ -16,7 +16,7 @@
 <title>Lịch của Vỹ</title>
 <script>
 /* Chạy trước mọi thứ: đọc địa chỉ máy chủ riêng của chủ app, đã lưu trên máy này */
-window.__V='';window.__K='';window.__B=null;window.__APP='78d204135a';
+window.__V='';window.__K='';window.__B=null;window.__APP='30012a0f94';
 (function(){
   var get=function(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}},put=function(k,v){try{localStorage.setItem(k,v);}catch(e){}};
   var ID=/([A-Za-z0-9_-]{60,})/,m=ID.exec(decodeURIComponent(location.hash));
@@ -1767,6 +1767,16 @@ kbd{display:inline-block;min-width:24px;padding:2px 7px;border:1px solid var(--l
   .sh.kbw{width:min(760px,100%);max-width:none}
   #ring{left:auto;right:24px;top:auto;bottom:24px;width:410px}
   html.lock #ring{top:14px;bottom:auto}
+}
+@media(max-width:374px){.tg[style*="--n:7"] .tgn button{font-size:9.8px;letter-spacing:-.05em}}
+/* Tuần đủ 7 ngày trên cửa sổ hẹp: thứ nằm trên, ngày nằm dưới để không cụt chữ */
+@media(min-width:600px) and (max-width:819px){
+  .tg[style*="--n:7"] .tgn button{flex-direction:column;gap:0;height:60px;font-size:12.5px}
+}
+@media(min-width:600px) and (max-width:1023px){
+  .tg[style*="--n:7"] .tgn button:has(.lu){flex-direction:column;gap:0;height:60px;font-size:12.5px}
+  .tg[style*="--n:7"] .tgn .lu{position:absolute;left:calc(50% + 15px);top:29px;font-size:10.5px}
+  .tg[style*="--n:7"] .tgn .td .lu{left:calc(50% + 20px)}
 }
 @media(min-width:820px){
   .sh.cx{width:min(920px,100%);max-width:none}
