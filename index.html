@@ -17,7 +17,7 @@
 <script>
 window.__C3=window.__C3||"c3-44329a05.js";
 /* Chạy trước mọi thứ: đọc địa chỉ máy chủ riêng của chủ app, đã lưu trên máy này */
-window.__V='';window.__K='';window.__B=null;window.__APP='f7f0f6a09f';
+window.__V='';window.__K='';window.__B=null;window.__APP='36ec60ec44';
 (function(){
   var get=function(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}},put=function(k,v){try{localStorage.setItem(k,v);}catch(e){}};
   var ID=/([A-Za-z0-9_-]{60,})/,m=ID.exec(decodeURIComponent(location.hash));
@@ -3121,6 +3121,7 @@ const SCN={
   khan:(x,y,c)=>'<g transform="translate('+num(x)+' '+num(y)+')"><path d="M-9-7h20v7q0 8 4 14h-13q-5-7-5-13h-6z" fill="'+HX(c)+'"/><path d="M-7-4h16M-5 0h15M1 4h12M2 8h12" stroke="#fff" stroke-width="1" opacity=".6"/><path d="M-13-13L10-5M13-14L-8-5" stroke="#C49A5E" stroke-width="1.7" stroke-linecap="round"/><circle cx="21" cy="12" r="5.5" fill="'+HX(c)+'"/><path d="M17 10q4 4 8 1M18 14q4-6 7-4" stroke="#fff" stroke-width=".9" fill="none" opacity=".7"/></g>',
   tui:(x,y)=>'<g transform="translate('+num(x)+' '+num(y)+')"><path d="M-4-14q4-6 8 0" fill="none" stroke="#8B5E3C" stroke-width="1.6"/><path d="M-9-14h18l1.5 16h-21z" fill="#C49A5E"/><path d="M-6-14v-3h3v3M2-14v-4h4v4" fill="#fff"/><circle cy="-5" r="3.5" fill="#fff"/><path d="M-1.5-5h3" stroke="#E2574C" stroke-width="1.5"/></g>',
   sofa:(x,y,c)=>'<g transform="translate('+num(x)+' '+num(y)+')"><rect x="-34" y="-36" width="68" height="26" rx="6" fill="'+HX(c)+'"/><rect x="-38" y="-24" width="11" height="22" rx="5" fill="'+HX(c)+'"/><rect x="27" y="-24" width="11" height="22" rx="5" fill="'+HX(c)+'"/><rect x="-30" y="-16" width="60" height="13" rx="3" fill="#fff" opacity=".22"/><path d="M-30-3v4M30-3v4" stroke="#2B3448" stroke-width="3" stroke-linecap="round"/></g>',
+  thung:(x,y)=>'<g transform="translate('+num(x)+' '+num(y)+')"><rect x="-14" y="-19" width="28" height="19" rx="1.5" fill="#C99A62"/><path d="M-14-13h28" stroke="#A97B46" stroke-width=".9"/><rect x="-3" y="-19" width="6" height="19" fill="#E6C795"/><rect x="5" y="-9.5" width="7" height="6" rx=".6" fill="#fff"/><path d="M6.5-7.5h4M6.5-5.5h2.5" stroke="#8D9BB3" stroke-width=".8"/></g>',
   split:()=>'<path d="M80 4V106" stroke="#fff" stroke-width="3" stroke-dasharray="5 5"/>'
 };
 function rider(x,y,c,h,f){return '<g transform="translate('+(x-1)+' '+(y+5)+')">'+'<path d="M-2-14L4-8L1-2" fill="none" stroke="#39435A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate('+(x-3)+' '+(y+2)+')"><g transform="rotate(9 0 -14)">'+man(0,0,c,h,'give',f).replace(/<path d="M-?2\.6[^>]*>/g,'')+'</g></g>';}
@@ -3409,7 +3410,7 @@ function test5(D,part,mode,u){
 function units5(D,kind){const U=[],g=(k,n)=>{for(let i=0;i<n;i++)U.push({k,i});};if(kind==='nghe'){g('L2',(D.L2||[]).length);g('L1b',(D.L1b||[]).length);g('L1',Math.ceil((D.L1||[]).length/5));}else{g('R3',(D.R3||[]).length);g('R1',(D.R1||[]).length);g('R2',(D.R2||[]).length);}return U;}
 /* Bài nghe hoặc đọc của hôm nay: lần lượt từng đoạn chưa làm; Đề 2 để sau cùng, dành cho thi thử */
 function unit5(kind,b){
-  const DD=['D2','D4','D6'],O=tests5().filter(t=>t[2]==='de'||t[2]===kind).map(t=>t[0]).sort((x,y)=>DD.includes(x)-DD.includes(y)),dn=H5.set.u||{};let i=0,old=null;if(b)b.disabled=true;
+  const DD=DT5,O=tests5().filter(t=>t[2]==='de'||t[2]===kind).map(t=>t[0]).sort((x,y)=>DD.includes(x)-DD.includes(y)),dn=H5.set.u||{};let i=0,old=null;if(b)b.disabled=true;
   const go=()=>{
     if(i>=O.length){if(b)b.disabled=false;if(old)test5(old[0],kind,'luyen',old[1]);else toast('Chưa có bài '+(kind==='nghe'?'nghe':'đọc')+' nào',true);return;}
     getT(O[i],D=>{const U=units5(D,kind),k=U.find(u=>!dn[D.id+'.'+u.k+'.'+u.i]);U.forEach(u=>{const t=dn[D.id+'.'+u.k+'.'+u.i];if(t&&(!old||t<old[2]))old=[D,u,t];});if(k){if(b)b.disabled=false;test5(D,kind,'luyen',k);}else{i++;go();}});
@@ -3417,7 +3418,7 @@ function unit5(kind,b){
 }
 const best5=(id,p)=>{let b=null;H5.res.forEach(r=>{if(r[1]===id&&r[2]===p&&+r[5]){const s=+r[4]/+r[5];if(!b||s>b[0])b=[s,r[4]+'/'+r[5]];}});return b;};
 function h5Tests(){
-  const X=LS.get('h5x'),F=tests5().filter(t=>t[2]==='de'),C=H5.tests.filter(t=>t[2]!=='de').reverse(),AK=H5.key||AI.key,L=lt5(),th=L?thi5(dd5(L.f,H5.set.exam)):['D2','D4','D6'],U=H5.set.u||{};
+  const X=LS.get('h5x'),F=tests5().filter(t=>t[2]==='de'),C=H5.tests.filter(t=>t[2]!=='de').reverse(),AK=H5.key||AI.key,L=lt5(),th=L?thi5(dd5(L.f,H5.set.exam)):DT5,U=H5.set.u||{};
   let h=X&&X.P?'<section class="rsm5"><div><b>Đang làm dở: '+esc(X.t)+(X.part==='all'?', thi thử':', phần '+PT5[X.part][0].toLowerCase())+'</b><small>Trang '+(X.i+1)+' trên '+X.P.length+(X.mode==='thi'?', còn '+mmss(X.left):'')+'</small></div><button class="btn" data-act="h5rx">Bỏ</button><button class="btn p" data-act="h5rs">Làm tiếp</button></section>':'';
   h+='<div class="gt">Đề đủ ba phần <small>nghe 35 câu, đọc 35 câu, viết 2 bài</small></div><div class="tg5">'+F.map(t=>{const de=th.includes(t[0]),dt=U[t[0]+'.thi.all']||U[t[0]+'.thi.nghe']||U[t[0]+'.thi.doc'];return '<section class="te5" data-key="'+t[0]+'"><h3>'+esc(t[1])+'<small>'+(dt?'Đã thi thử '+fmt(dt):de?'Để dành thi thử':'Luyện từng phần')+'</small></h3><div class="tp5">'+Object.keys(PT5).map(p=>{const b=best5(t[0],p);return '<button data-act="h5t" data-id="'+t[0]+'" data-v="'+p+'">'+ic(PT5[p][1])+'<span>'+PT5[p][0]+'</span><small>'+(b?b[1]:p==='viet'?'2 bài':'35 câu')+'</small></button>';}).join('')+'</div><button class="btn'+(de&&!dt?' p':'')+' w" data-act="h5t" data-id="'+t[0]+'" data-v="all">'+ic('clk')+'Thi thử, 100 phút</button>'+((H5.set.tr||{})[t[0]]?'<button class="lk" data-act="h5xem" data-id="'+t[0]+'">Xem lại bài đã thi</button>':'')+'</section>';}).join('')+'</div>';
   if(K5)h+='<div class="gt">Luyện nói <small>口试, năm câu, thi riêng</small></div><div class="tg5 n">'+K5.n.map(n=>{const b=H5.res.filter(r=>r[1]===n.id&&r[3]==='noi').length;return '<section class="te5" data-key="'+n.id+'"><h3>'+esc(n.t)+'<small>'+(b?'Đã nói '+b+' lượt':esc(n.S1[0].n))+'</small></h3><div class="tp5">'+['S1','S2','S3'].map(k=>'<button data-act="noi5" data-v="'+n.id+'.'+k+'">'+ic({S1:'ear',S2:'scn',S3:'mic'}[k])+'<span>'+{S1:'Kể lại',S2:'Theo tranh',S3:'Trả lời'}[k]+'</span><small>Câu '+PH5[k].c.replace(' và ',', ')+'</small></button>').join('')+'</div><button class="btn w" data-act="noi5" data-v="'+n.id+'.S">'+ic('clk')+'Đủ năm câu, 23 phút</button></section>';}).join('')+'</div>';
@@ -3592,7 +3593,7 @@ function plan5(o){
     return R;};
   let MK=mocks(0);
   for(let j=0;j<n0;j++){
-    const {d,w,o:of,i,r:rd}=A[j],wk=Math.floor(rd/7),K=[],add=(c,m)=>{K.push({c,m});};let due=0;for(const k in sr)if(k<=d){due+=sr[k];delete sr[k];}
+    const {d,w,o:of,i,r:rd}=A[j],wk=Math.floor(rd/7),K=[],add=(c,m)=>{K.push(u[c]&&u[c]<d&&/^[DNC]\d/.test(c)?{c,m,l:1}:{c,m});};let due=0;for(const k in sr)if(k<=d){due+=sr[k];delete sr[k];}
     if(i!==pk){const a=P.find(p=>p.i===i).f;U={};UK5.forEach(k=>U[k]=0);for(const c in u){const k=c.replace('nd.','').split('.')[1];if(k in U&&u[c]>=a)U[k]+=PH5[k].m;}pk=i;}
     const cap=Math.floor(M*(of?.35:.4)/.11),dr=Math.min(due,cap);if(due>dr){const e=addDays(d,1);sr[e]=(sr[e]||0)+due-dr;}
     let n=0,R=M;
@@ -3665,7 +3666,8 @@ const tests5=()=>{const a=H5.tests.slice();if(K5)K5.t.forEach(t=>{if(!a.some(r=>
 const nm5=c=>(K5&&K5.nm[c])||'';
 /* Lộ trình đang chạy: f ngày bắt đầu, m phút mỗi ngày, o ngày nghỉ, s có thi nói, n số từ tự đặt, l phần còn phải học lúc lập */
 const lt5=()=>{const L=H5.set.lt;return L&&H5.set.exam&&H5.set.exam>todayStr?L:null;};
-const thi5=N=>N<=4?[]:N<25?['D2']:N<60?['D2','D4']:['D2','D4','D6'];
+/* Đề để dành cho thi thử: lộ trình càng dài càng nhiều lần thi */
+const DT5=['D2','D4','D6','D8'],thi5=N=>DT5.slice(0,N<=4?0:N<25?1:N<60?2:N<120?3:4).filter(i=>i==='D2'||tests5().some(t=>t[0]===i));
 const got5=()=>(H5.log[todayStr]||{}).n||0;
 /* Dạng bài nào hay sai thì được xếp nhiều hơn */
 function acc5(){
@@ -3705,7 +3707,7 @@ const is5=c=>{if(c==='on')return !due5().length;if(c==='tu')return !left5();cons
 /* Lời kể của một việc: [biểu tượng, tên, chi tiết, chữ trên nút] */
 const TX5=x=>x.slice(0,5).map(w=>w.w).join('、');
 function mo5(c,d){
-  const a=c.split('.'),P=PH5[a[1]],sk={nghe:'ear',doc:'book',viet:'pen',noi:'mic'},id=x=>x[0]==='C'?'Claude soạn':'Đề '+x.slice(1);
+  const a=c.split('.'),P=PH5[a[1]],lai=d.k&&d.k.some(k=>k.c===c&&k.l)?', làm lại':'',sk={nghe:'ear',doc:'book',viet:'pen',noi:'mic'},id=x=>x[0]==='C'?'Claude soạn':'Đề '+x.slice(1);
   if(c==='on')return ['rf','Ôn '+(d.r||0)+' từ đến hạn','Lật thẻ rồi tự chấm mức nhớ','Ôn'];
   if(c==='tu')return ['plus','Học '+d.n+' từ mới',d.w&&d.w.length?'<span lang="zh-CN">'+TX5(d.w)+'</span>'+(d.w.length>5?' và '+(d.w.length-5)+' từ nữa':''):'Xem nghĩa, nghe đọc, làm câu kiểm tra','Học'];
   if(c==='gon')return ['txt','Ôn ngữ pháp','Tám câu hỏi lấy từ các bài đã học','Ôn'];
@@ -3717,8 +3719,8 @@ function mo5(c,d){
   if(a[0]==='nd')return ['spk','Nói đuổi: '+esc(nm5(c.slice(3))||PH5[a[2]].t),'Nghe từng câu rồi nói theo ngay, '+id(a[1]),'Nói'];
   if(a[1]==='thi')return a[2]==='all'?['clk','Thi thử cả '+id(a[0]),'Nghe 25 phút, đọc 35 phút, viết 40 phút','Thi']:[sk[a[2]],'Thi thử '+id(a[0])+', phần '+PT5[a[2]][0].toLowerCase(),a[2]==='viet'?'Hai bài trong 40 phút':'35 câu trong '+PM5[a[2]]+' phút, có đồng hồ','Thi'];
   if(a[1]==='S')return ['mic','Thi thử phần nói','Đủ năm câu của '+(K5.n.find(n=>n.id===a[0])||{}).t.toLowerCase()+', có đồng hồ','Nói'];
-  if(a[0][0]==='N'){const n=K5.n.find(n=>n.id===a[0]);return ['mic','Nói câu '+P.c+': '+P.t,a[1]==='S3'?'<span lang="zh-CN">'+esc(n.S3[0].q)+'</span>':esc(n[a[1]].map(s=>s.n).join('; ')),'Nói'];}
-  return [sk[P.s],{nghe:'Nghe',doc:'Đọc',viet:'Viết'}[P.s]+' câu '+P.c+': '+P.t,(nm5(c)?esc(nm5(c))+', ':'')+id(a[0]),{nghe:'Nghe',doc:'Đọc',viet:'Viết'}[P.s]];
+  if(a[0][0]==='N'){const n=K5.n.find(n=>n.id===a[0]);return ['mic','Nói câu '+P.c+': '+P.t,(a[1]==='S3'?'<span lang="zh-CN">'+esc(n.S3[0].q)+'</span>':esc(n[a[1]].map(s=>s.n).join('; ')))+lai,'Nói'];}
+  return [sk[P.s],{nghe:'Nghe',doc:'Đọc',viet:'Viết'}[P.s]+' câu '+P.c+': '+P.t,(nm5(c)?esc(nm5(c))+', ':'')+id(a[0])+lai,{nghe:'Nghe',doc:'Đọc',viet:'Viết'}[P.s]];
 }
 /* Từ mới của từng ngày tới, theo đúng thứ tự danh sách */
 function wd5(r){const N=new5();let k=0;r.D.forEach((d,i)=>{const n=i?d.n:Math.max(0,d.n-(H5.set.td&&H5.set.td.d===todayStr?got5():0));d.w=N.slice(k,k+n);k+=n;});}
