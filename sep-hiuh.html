@@ -26,10 +26,18 @@
 <script>
 /* Trang gửi sếp ở tên miền riêng: chỉ đọc bảng công của đúng một bệnh viện, qua hai địa chỉ /d và /v của chính trang này. */
 window.__V='hiuh';window.__K='';window.__C3='/c3-44329a05.js';window.__B=null;
-window.__srv=function(fn,a,ok,ko){
-  var p={getAttendance:'/d',getAttVer:'/v'}[fn];if(!p){if(ko)ko(new Error('Trang này chỉ để xem'));return;}
-  fetch(p,{cache:'no-store',credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(v){if(ok)ok(v);},function(){if(ko)ko(new Error(navigator.onLine===false?'Đang không có mạng':'Chưa kết nối được, thử lại sau ít phút'));});
-};
+(function(){
+  /* Trang có thể bị để mở cả ngày, mà lượt gọi mỗi ngày của Cloudflare là có hạn và dùng chung với app điểm danh.
+     Vừa mở, vừa chạm vào hay vừa có thay đổi thì 2 tới 4 giây hỏi một lần; quá 10 phút không ai động tới thì 15 giây; quá 2 giờ thì 1 phút. */
+  var T=Date.now(),L=0,moi=function(){T=Date.now();};
+  ['pointerdown','keydown','wheel','touchmove','focus'].forEach(function(e){addEventListener(e,moi,{passive:true,capture:true});});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)moi();});
+  window.__srv=function(fn,a,ok,ko){
+    var p={getAttendance:'/d',getAttVer:'/v'}[fn],n=Date.now(),t=n-T;if(!p){if(ko)ko(new Error('Trang này chỉ để xem'));return;}
+    if(p==='/d')moi();else{if(n-L<(t<6e5?1900:t<72e5?14900:59900)){if(ok)ok();return;}L=n;}
+    fetch(p,{cache:'no-store',credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(v){if(ok)ok(v);},function(){if(ko)ko(new Error(navigator.onLine===false?'Đang không có mạng':'Chưa kết nối được, thử lại sau ít phút'));});
+  };
+})();
 </script>
 <script src="/s-2e1e727d.js" defer onerror="if(!/lai/.test(location.search))location.replace('/?lai')"></script>
 </head>
