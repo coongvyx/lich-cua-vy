@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chấm công BV HIUH</title>
+<meta name="description" content="Bảng công theo tháng của ThS. BS Trương Công Vỹ">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0054D3">
+<meta name="apple-mobile-web-app-title" content="Chấm công">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="__GOC__/">
+<meta property="og:title" content="Chấm công BV HIUH">
+<meta property="og:description" content="Bảng công theo tháng của ThS. BS Trương Công Vỹ">
+<meta property="og:image" content="__GOC__/i/sep-hiuh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/i/s-hiuh-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="/i/s-hiuh-180.png">
+<link rel="preload" href="/f/latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/f/vietnamese-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/s-a732ea5b.css">
+<script>
+/* Trang gửi sếp ở tên miền riêng: chỉ đọc bảng công của đúng một bệnh viện, qua hai địa chỉ /d và /v của chính trang này. */
+window.__V='hiuh';window.__K='';window.__C3='/c3-44329a05.js';window.__B=null;
+window.__srv=function(fn,a,ok,ko){
+  var p={getAttendance:'/d',getAttVer:'/v'}[fn];if(!p){if(ko)ko(new Error('Trang này chỉ để xem'));return;}
+  fetch(p,{cache:'no-store',credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(v){if(ok)ok(v);},function(){if(ko)ko(new Error(navigator.onLine===false?'Đang không có mạng':'Chưa kết nối được, thử lại sau ít phút'));});
+};
+</script>
+<script src="/s-7b1e23e6.js" defer onerror="if(!/lai/.test(location.search))location.replace('/?lai')"></script>
+</head>
+<body class="vo cho">
+<div id="side"><small>ThS. BS</small><b>Trương <i>Công Vỹ</i></b><span>Bộ môn YHCT<br>ĐH Quốc tế Hồng Bàng</span><p id="chuc" hidden></p></div>
+<nav id="nav" aria-label="Các mục"></nav>
+<header id="bar">
+  <p id="who"><b>ThS. BS Trương Công Vỹ</b><span>Chỉ xem</span></p>
+  <div class="bar1"><h1 id="ttl"><span><lo-go class="hiuh l" aria-hidden="true"></lo-go><b class="tt"><small>Chấm công</small>BV HIUH</b></span></h1><div id="acts" style="display:flex;gap:6px"><button class="ib" id="add" aria-label="Thêm sự kiện" hidden></button><button class="ib" id="rf" aria-label="Làm mới"></button></div></div>
+  <div class="bar2"><button class="ib" id="wp" aria-label="Trước"></button><button id="sub" aria-live="polite"></button><button class="ib" id="wn" aria-label="Sau"></button><button id="tdy">Hôm nay</button><button id="qn" hidden></button></div>
+</header>
+<main id="main"><div id="vh"></div><div id="vb"></div><div id="cho" aria-hidden="true"><div class="sk" style="height:44px"></div><div class="sk" style="height:66px"></div><div class="sk" style="height:420px"></div></div></main>
+<div id="toast" role="status"></div>
+<input type="file" id="phfile" accept="image/*" hidden>
+<input type="file" id="aifile" accept="image/*,application/pdf,.pdf,.docx,.xlsx,.xlsm,.pptx,.csv,.tsv,.txt,.md,.ics" multiple hidden>
+<noscript>Trang này cần bật JavaScript để hiện bảng công.</noscript>
+</body>
+</html>
