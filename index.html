@@ -17,7 +17,7 @@
 <script>
 window.__C3=window.__C3||"c3-44329a05.js";
 /* Chạy trước mọi thứ: đọc địa chỉ máy chủ riêng của chủ app, đã lưu trên máy này */
-window.__V='';window.__K='';window.__B=null;window.__APP='deaa299eb3';
+window.__V='';window.__K='';window.__B=null;window.__APP='5cb10db6fe';
 (function(){
   var get=function(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}},put=function(k,v){try{localStorage.setItem(k,v);}catch(e){}};
   var ID=/([A-Za-z0-9_-]{60,})/,m=ID.exec(decodeURIComponent(location.hash));
@@ -628,6 +628,9 @@ button.dst[aria-pressed=true] svg{width:15px;margin-right:5px;opacity:1}
 .foot{margin:22px 0 0;font-size:13px;color:var(--muted)}
 
 body.vo #nav{display:none}
+/* trang gửi sếp ở tên miền riêng: khung có sẵn trong lúc mã đang tải */
+body.cho #acts,body.cho .bar2{visibility:hidden}
+body.cho #vh,body.cho #vb{display:none}
 body.vo #who{display:flex}
 body.vo main{padding-bottom:32px}
 body.vo .ab,body.vo .adn{pointer-events:none}
@@ -2093,13 +2096,17 @@ html[data-le=noel]{--bg:#EAF0FA;--sunk:#DCE5F5}
 /* trang gửi sếp: nút mở hoạt cảnh đầy đủ */
 #bar #fxv{width:auto;display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 11px;font-size:14px;font-weight:600;white-space:nowrap}#fxv svg.i{width:19px;height:19px;flex:none}
 @media(max-width:374px){#bar #fxv{padding:0 10px}#fxv span{display:none}}
+/* tên BV Y học cổ truyền dài: điện thoại chỉ để icon, chừa chỗ cho tên hiện đủ */
+@media(max-width:439px){#bar.yh #fxv{padding:0 10px}#bar.yh #fxv span{display:none}}
+@media(max-width:343px){body.vo #bar.yh .tt{font-size:15px;letter-spacing:-.035em}}
 /* Trên cảnh 3D, nền kính của nút ngả tối để chữ trắng luôn rõ */
 #bar:has(>#sky.ba) :is(.bar2 .ib,#tdy.at,#rf){background:rgba(8,22,64,.34);border-color:rgba(255,255,255,.26)}
 /* Trang gửi sếp trong dịp lễ: đầu trang là một dải tranh trải hết bề ngang */
 html:has(body.vo){scrollbar-gutter:auto}
 @media(min-width:960px){
   body.vo #sky,body.vo .sky0{background:var(--p);box-shadow:20px 0 0 var(--p);transition:background-color .4s}
-  body.vo #bar.sc{padding:20px 28px 30px;color:#fff}
+  /* nền màu trải hết bề ngang ngay từ đầu, để chữ trắng đọc được cả lúc cảnh còn đang tải */
+  body.vo #bar.sc{padding:20px 28px 30px;color:#fff;background:var(--p);box-shadow:0 0 0 100vmax var(--p);clip-path:inset(0 -100vmax);transition:none}
   body.vo #bar.sc::before{display:none}
   body.vo #bar.sc #who span{background:rgba(8,22,64,.36);border-color:rgba(255,255,255,.3);color:#fff}
   body.vo #bar.sc .tt small{color:rgba(255,255,255,.88)}
@@ -2822,25 +2829,25 @@ const saveAtt=s=>LS.set('attc_'+s,{m:AT[s].m,url:AT[s].url||''});
 const savePh=s=>LS.set('phidx_'+s,PH[s].m);
 const rowsMap=rows=>{const m={};(rows||[]).forEach(r=>{m[r.d]={s:r.s,c:r.c};});return m;};
 ['yhct','hiuh'].forEach(s=>{
-  const p=LS.get('phidx_'+s),c=LS.get('attc_'+s),B=VIEW?null:window.__B;
+  const p=LS.get('phidx_'+s),c=LS.get('attc_'+s),B=window.__B;
   if(p&&typeof p==='object')PH[s].m=p;
   if(c&&c.m){AT[s].m=c.m;AT[s].url=c.url||'';AT[s].ok=true;}
   if(B&&B.ph&&B.ph[s]){PH[s].m=B.ph[s];PH[s].ok=true;savePh(s);}
   if(B&&B.at&&B.at[s]&&B.at[s].rows){AT[s].m=rowsMap(B.at[s].rows);AT[s].url=B.at[s].url||'';AT[s].ok=true;AT[s].v=B.at[s].v;}
 });
 const redraw=s=>{if(!s||st.sec===s)draw();};
-function lostPin(e){const m=emsg(e);if(/PIN/.test(m)){PIN='';bnDrop();AUTH.unl=false;CAL.cache={};CAL.fr={};try{localStorage.removeItem('attpin');localStorage.removeItem('cev');}catch(x){}}return m;}
+function lostPin(e){const m=emsg(e);if(/PIN/.test(m)){PIN='';bnDrop();sepSet(null);AUTH.unl=false;CAL.cache={};CAL.fr={};try{localStorage.removeItem('attpin');localStorage.removeItem('cev');}catch(x){}}return m;}
 function photosBoth(){['yhct','hiuh'].forEach(s=>{if(!PH[s].ok)loadPhotos(s);});}
 function checkAuth(){
   if(VIEW||AUTH.started)return;AUTH.started=true;AUTH.busy=true;if(PIN)photosBoth();
   const done=()=>{AUTH.busy=false;redraw();};
-  const unlock=n=>srv('attUnlock',[PIN],()=>{AUTH.unl=true;done();photosBoth();doSync();},e=>{if(/PIN/.test(emsg(e))){lostPin(e);done();}else if(n<3)setTimeout(()=>unlock(n+1),1200);else done();});
+  const unlock=n=>srv('attUnlock',[PIN],r=>{AUTH.unl=true;sepSet(r.sep);done();photosBoth();doSync();},e=>{if(/PIN/.test(emsg(e))){lostPin(e);done();}else if(n<3)setTimeout(()=>unlock(n+1),1200);else done();});
   const ask=n=>srv('attPinState',[],r=>{AUTH.set=!!r.set;if(AUTH.set&&PIN)unlock(0);else done();},()=>{if(n<3)setTimeout(()=>ask(n+1),1200);else{AUTH.started=false;AUTH.busy=false;}});
   ask(0);
 }
 function doUnlock(){
   const el=$('#pin'),p=el?el.value.trim():'';if(!p){toast('Nhập mã PIN',true);return;}
-  srv('attUnlock',[p],r=>{PIN=p;AUTH.unl=true;AUTH.set=true;try{localStorage.setItem('attpin',p);}catch(e){}toast(r.created?'Đã tạo mã PIN':'Đã mở khoá');redraw();photosBoth();pvLoad();doSync();if(st.sec==='qz')loadQz();if(st.sec==='cal')loadCal();prLoad();},e=>toast(emsg(e),true));
+  srv('attUnlock',[p],r=>{PIN=p;AUTH.unl=true;AUTH.set=true;sepSet(r.sep);try{localStorage.setItem('attpin',p);}catch(e){}toast(r.created?'Đã tạo mã PIN':'Đã mở khoá');redraw();photosBoth();pvLoad();doSync();if(st.sec==='qz')loadQz();if(st.sec==='cal')loadCal();prLoad();},e=>toast(emsg(e),true));
 }
 const lockHtml=t=>AUTH.set===null||AUTH.busy?skel(44,120,120):'<div class="lockbar"><input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="Mã PIN" placeholder="'+(AUTH.set?'Nhập mã PIN để '+t:'Tạo mã PIN, 4 đến 8 số')+'"><button class="btn p" data-act="unlock">'+(AUTH.set?'Mở khoá':'Tạo PIN')+'</button></div>';
 function loadAtt(s){
@@ -2848,8 +2855,9 @@ function loadAtt(s){
   srv('getAttendance',[s],d=>{A.loading=false;spin(-1);if(Object.keys(A.pend).length)return;A.m=rowsMap(d.rows);A.url=d.url||'';A.ok=true;A.fresh=true;A.v=d.v;saveAtt(s);redraw(s);},
    e=>{A.loading=false;spin(-1);if(A.ok&&!A.fresh)return;A.err=emsg(e);redraw(s);});
 }
-const BASE=window.__BASE||'',bossUrl=s=>BASE+'?v='+s;
-const bossHtml=s=>VIEW||!UI.boss?'':'<section class="boss"><div class="gt">Link gửi sếp</div><div class="lst"><div class="bh">'+logo(s,'l')+'<p>Chỉ xem bảng công '+HN[s]+', không sửa được, không thấy ảnh minh chứng.</p></div><a href="'+bossUrl(s)+'" target="_blank" rel="noopener">script.google.com/…/exec?v='+s+'</a><div class="row"><button class="btn p" data-act="bcopy">'+ic('dup')+'<span>Sao chép</span></button>'+(navigator.share?'<button class="btn" data-act="bsend">'+ic('send')+'Gửi</button>':'')+'</div></div></section>';
+/* Hai link gửi sếp do máy chủ đưa ra khi đúng mã PIN, vì mã giao diện này nằm ở kho công khai */
+let SEP=LS.get('sepu');const sepSet=o=>{SEP=o&&o.yhct&&o.hiuh?o:null;if(SEP)LS.set('sepu',SEP);else try{localStorage.removeItem('sepu');}catch(e){}},bossUrl=s=>PIN&&SEP?SEP[s]:'';
+const bossHtml=s=>VIEW||!UI.boss||!bossUrl(s)?'':'<section class="boss"><div class="gt">Link gửi sếp</div><div class="lst"><div class="bh">'+logo(s,'l')+'<p>Chỉ xem bảng công '+HN[s]+', không sửa được, không thấy ảnh minh chứng.</p></div><a href="'+bossUrl(s)+'" target="_blank" rel="noopener">'+esc(bossUrl(s).replace(/^https:\/\//,''))+'</a><div class="row"><button class="btn p" data-act="bcopy">'+ic('dup')+'<span>Sao chép</span></button>'+(navigator.share?'<button class="btn" data-act="bsend">'+ic('send')+'Gửi</button>':'')+'</div></div></section>';
 async function copyTxt(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch(x){}a.remove();return ok;}}
 const bossCopy=async()=>{const s=st.sec,ok=await copyTxt(bossUrl(s));toast(ok?'Đã sao chép link '+HN[s]:'Không sao chép được, hãy nhấn giữ vào link để chép',!ok,ok?s:'');
   const b=$('#vb '+LV+' [data-act=bcopy]');if(!ok||!b)return;b.innerHTML=ic('ck')+'<span>Đã sao chép</span>';clearTimeout(bossCopy.h);bossCopy.h=setTimeout(()=>{if(b.isConnected)b.innerHTML=ic('dup')+'<span>Sao chép</span>';},1700);};
@@ -5673,7 +5681,7 @@ function setMuc(){
 function setChung(){
   return '<div class="cdg">'+cdC('mo','ful','Khi mở app',chC('ui','tab','Vào thẳng mục','',SECS.filter(x=>x[0]!=='set').map(x=>[x[0],x[2]]),UI.tab))
   +cdC('cd','rot','Chuyển động',swC('ui','mo','Giảm chuyển động','Tắt trượt, nảy, cảnh 3D và hạt rơi. Hợp khi máy yếu hoặc dễ chóng mặt',UI.mo)+(HOV.matches?swC('ui','hv','Ô nở ra khi rê chuột','Hiện đủ thông tin của sự kiện, buổi dạy',UI.hv)+swC('ui','lamp','Đèn nền theo con trỏ','Nút hút nhẹ, ô nghiêng theo tay',UI.lamp):''))
-  +cdC('may','set','Trên máy này','<p class="cdn">Các lựa chọn ở mục Cài đặt chỉ áp dụng cho máy đang dùng. Điện thoại và máy tính có thể chỉnh khác nhau.</p>'+btC('cdef','Về mặc định','Không đụng tới lịch, công hay tiến độ học','Đặt lại')+'<p class="cdn">Bản cập nhật 29/12/2026</p>')+'</div>';
+  +cdC('may','set','Trên máy này','<p class="cdn">Các lựa chọn ở mục Cài đặt chỉ áp dụng cho máy đang dùng. Điện thoại và máy tính có thể chỉnh khác nhau.</p>'+btC('cdef','Về mặc định','Không đụng tới lịch, công hay tiến độ học','Đặt lại')+'<p class="cdn">Bản cập nhật 30/12/2026</p>')+'</div>';
 }
 function viewSet(){return {h:seg('cdv',[['fx','Hiệu ứng'],['muc','Từng mục'],['chung','Chung']],SV),b:'<div class="cds">'+(SV==='fx'?setFx():SV==='muc'?setMuc():setChung())+'</div>',rise:'set'+SV};}
 /* đổi một lựa chọn rồi áp dụng ngay */
@@ -5715,7 +5723,7 @@ function tick(){
 }
 setInterval(tick,30000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){prFlush();return;}tick();const s=st.sec;if(s==='hsk'||s==='mem'){if(!H5.ses&&!MG)prLoad();}else if(s==='cal')loadCal();else if(s==='qz')loadQz();else if(s==='lich'){if(!VIEW)loadLich();}else if(isAtt(s)){AT[s].fresh=false;loadAtt(s);}});
-if(VIEW){document.body.classList.add('vo');st.sec=VIEW;setSec(VIEW);}
+if(VIEW){const c=$('#cho');if(c)c.remove();document.body.classList.remove('cho');document.body.classList.add('vo');st.sec=VIEW;setSec(VIEW);}
 else{setSec(SECS.some(x=>x[0]===UI.tab&&x[0]!=='set')?UI.tab:'lich');loadLich();setTimeout(()=>{loadAtt('yhct');loadAtt('hiuh');},300);}
 FX.init();
 
